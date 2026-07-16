@@ -1,12 +1,5 @@
 import requests
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-weather_key = os.getenv("FREE_WEATHER_API_KEY")
-news_key = os.getenv("FREE_NEWS_API_KEY")
-
+from core.config import weather_key, news_key
 def get_weather(city):
     url = "https://api.openweathermap.org/data/2.5/weather"
     params = {"q": city, "units": "metric", "appid": weather_key }
